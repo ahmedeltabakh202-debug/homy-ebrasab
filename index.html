@@ -126,9 +126,131 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .d-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .d-toolbar .chip.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
 .d-canvas-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px;position:relative}
-#dCanvas{width:100%;height:auto;display:block;max-height:320px;touch-action:pan-x pan-y;cursor:grab}
+#dCanvas{width:100%;height:auto;display:block;min-height:360px;touch-action:pan-x pan-y;cursor:grab}
 #dCanvas.dragging{cursor:grabbing}
-.d-canvas-wrap{background:#0b1620;border-color:#1f4a5e}
+.d-canvas-wrap{background:#0b1620;border-color:#1f4a5e;min-height:420px}
+#dCanvasWrap{min-height:420px;max-height:78vh}
+/* ===== CAD Screen integrated toolbars ===== */
+.d-cad-screen{
+  display:flex;flex-direction:column;
+  background:#0b1620;border:1.5px solid #1f4a5e;border-radius:16px;
+  overflow:hidden;min-height:480px;max-height:82vh;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);
+}
+/* Collapsible CAD menus */
+
+.d-cad-fsbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#0d1c2a;border-bottom:1px solid #163447;flex-shrink:0}
+.d-cad-fsbtn{
+  border:1px solid #2a5570;background:#152a3d;color:#d7eaf5;
+  font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer;
+}
+.d-cad-fsbtn:active{transform:scale(.97)}
+.d-cad-screen:fullscreen,.d-cad-screen.d-cad-fs-fallback{
+  width:100vw!important;height:100vh!important;max-height:none!important;min-height:100vh!important;
+  border-radius:0!important;border:none!important;
+  display:flex!important;flex-direction:column!important;
+  background:#0b1620!important;z-index:99999;
+}
+.d-cad-screen:fullscreen .d-cad-viewport,
+.d-cad-screen.d-cad-fs-fallback .d-cad-viewport{
+  flex:1!important;min-height:0!important;max-height:none!important;
+}
+.d-cad-screen:fullscreen #dCanvas,
+.d-cad-screen.d-cad-fs-fallback #dCanvas{
+  min-height:50vh!important;max-height:none!important;height:100%!important;
+}
+.d-cad-screen:fullscreen #d3d,
+.d-cad-screen.d-cad-fs-fallback #d3d{
+  height:100%!important;min-height:50vh!important;max-height:none!important;border-radius:0!important;
+}
+.d-cad-fs-fallback{
+  position:fixed!important;inset:0!important;margin:0!important;
+}
+.d-cad-menus{
+  display:flex;flex-direction:column;gap:0;
+  flex-shrink:0;background:#0d1c2a;border-bottom:1px solid #1f4a5e;
+}
+.d-cad-menu{border-bottom:1px solid #163447}
+.d-cad-menu:last-child{border-bottom:none}
+.d-cad-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:11px 14px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#152a3d,#0f2030);
+  color:#d7eaf5;font:inherit;font-size:14px;font-weight:700;
+  text-align:right;direction:rtl;
+}
+.d-cad-toggle:active{background:#1a3550}
+.d-cad-toggle[aria-expanded="true"]{
+  background:linear-gradient(180deg,#1a3a52,#143044);
+  color:var(--gold);
+}
+.d-cad-toggle-txt{flex:1}
+.d-cad-chevron{
+  font-size:11px;opacity:.75;transition:transform .2s ease;
+  display:inline-block;
+}
+.d-cad-toggle[aria-expanded="true"] .d-cad-chevron{
+  transform:rotate(180deg);opacity:1;
+}
+.d-cad-menu .d-cad-btns{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  padding:8px 10px 10px;background:#0b1620;
+  border-top:1px solid #163447;
+  animation:dCadOpen .18s ease;
+}
+.d-cad-menu .d-cad-btns[hidden]{display:none!important}
+@keyframes dCadOpen{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.d-cad-menu .d-cad-btns .chip{
+  margin:0;font-size:12px;padding:6px 9px;border-radius:10px;
+  background:#152a3d;border:1px solid #2a5570;color:#d7eaf5;
+}
+.d-cad-menu .d-cad-btns .chip.on{
+  background:var(--gold);color:var(--on-gold);border-color:var(--gold);
+}
+
+/* old topbar styles replaced by collapsible menus */
+.d-cad-hint{
+  margin:0;padding:4px 10px;font-size:11.5px;color:#8aa9bb;
+  background:#0d1a26;border-bottom:1px solid #163447;
+}
+.d-cad-viewport{
+  flex:1;min-height:360px;position:relative;overflow:auto;
+  background:#0b1620;touch-action:pan-x pan-y;
+}
+.d-cad-viewport #dCanvas{
+  width:100%;height:auto;display:block;
+  min-height:360px;max-height:none;background:#0b1620;
+}
+.d-cad-panel{
+  margin:0!important;padding:10px 12px!important;
+  background:#12263a!important;border:none!important;
+  border-bottom:1px solid #1f4a5e!important;border-radius:0!important;
+  color:#d7eaf5;
+}
+#dCadShell{margin-bottom:8px}
+.d-cad-focus,.d-cad-screen.d-cad-focus{
+  outline:2px solid var(--gold);outline-offset:2px;
+  box-shadow:0 0 0 3px rgba(184,137,59,.35),0 8px 28px rgba(0,0,0,.35)!important;
+  transition:box-shadow .25s,outline .25s;
+}
+
+.d-cad-screen.hcard,.d-cad-screen .hcard,
+#dModeBar.hcard,#dTools.hcard{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;border-radius:0!important;
+}
+#dModeBar.hcard::before,#dTools.hcard::before{display:none!important}
+.d-cad-screen #dModeBar,.d-cad-screen #dTools{background:linear-gradient(180deg,#12263a,#0d1c2a)}
+
+@media(min-width:900px){
+  .d-cad-screen{min-height:560px;max-height:85vh}
+  .d-cad-viewport{min-height:440px}
+}
+#dTools{margin-bottom:8px}
+#dTools .chip{font-size:12px;padding:7px 8px}
 #dCanvas{background:#0b1620}
 #d3d{touch-action:none}
 .d-hint{font-size:12px;color:var(--muted);margin:0 0 8px;text-align:center}
@@ -438,64 +560,85 @@ button:focus-visible,.tile:focus-visible,.item:focus-visible{outline:3px solid v
         <div class="d-step" data-s="5"><span>5</span>النتيجة</div>
       </div>
 
-      <!-- Shared canvas always visible -->
-      <div style="padding:0 12px">
-        <div class="d-toolbar" id="dModeBar">
-          <button type="button" class="chip on" id="dMode2d">2D</button>
-          <button type="button" class="chip" id="dMode3d">3D</button>
-          <button type="button" class="chip" id="dModeWalk">🚶 جولة</button>
-          <button type="button" class="chip" id="dAutoFurn">✨ أثاث مقترح</button>
-          <button type="button" class="chip" id="dSmartReview">🔍 مراجعة ذكية</button>
-          <button type="button" class="chip" id="dBOQ">📋 حصر كميات</button>
-          <button type="button" class="chip" id="dCustomPrices">💰 أسعارك</button>
-          <button type="button" class="chip" id="dDimsToggle">📏 أبعاد</button>
-        </div>
-        <div id="dSmartPanel" class="d-panel" style="display:none;margin:8px 12px;padding:12px;background:var(--surface);border-radius:14px;border:1px solid var(--line)"></div>
-        <div id="dBOQPanel" class="d-panel" style="display:none;margin:8px 12px;padding:12px;background:var(--surface);border-radius:14px;border:1px solid var(--line)"></div>
-        <div id="dPricesPanel" class="d-panel" style="display:none;margin:8px 12px;padding:12px;background:var(--surface);border-radius:14px;border:1px solid var(--line)"></div>
-        <p class="d-hint" id="dHint2d">اسحب الغرفة/الباب/الأثاث للتحريك • الزرّين ← → للتراجع والإعادة</p>
-        <p class="d-hint" id="dHint3d" hidden>حرّك بإصبعك للدوران 360° • قرّب وبعّد بإصبعين</p>
-        <div class="d-tools" id="dTools">
-          <button type="button" class="chip" id="dUndo" title="تراجع">↩ تراجع</button>
-          <button type="button" class="chip" id="dRedo" title="إعادة">↪ إعادة</button>
-          <button type="button" class="chip on" id="dSnapBtn">محاذاة</button>
-          <button type="button" class="chip" id="dZoomOut">−</button>
-          <button type="button" class="chip" id="dZoomIn">+</button>
-          <button type="button" class="chip" id="dFitView">ملاءمة</button>
-          <button type="button" class="chip" id="dRotateFurn">تدوير 90°</button>
-          <button type="button" class="chip" id="dCopySel">نسخ</button>
-          <button type="button" class="chip" id="dLockSel">قفل</button>
-          <button type="button" class="chip" id="dDayNight">ليل/نهار</button>
-        </div>
-        <div class="d-canvas-wrap" id="dCanvasWrap">
+      <!-- Shared CAD workspace (mode + tools inside the CAD screen) -->
+      <div style="padding:0 10px 8px" id="dCadShell">
+        <div class="d-canvas-wrap d-cad-screen" id="dCanvasWrap">
+          <!-- CAD collapsible menus (top / north) -->
+          <div class="d-cad-fsbar">
+            <button type="button" class="d-cad-fsbtn" id="dCadFullscreen" title="ملء الشاشة">⛶ ملء الشاشة</button>
+          </div>
+          <div class="d-cad-menus" id="dCadMenus">
+            <div class="d-cad-menu" id="dModeBar">
+              <button type="button" class="d-cad-toggle" id="dModeToggle" aria-expanded="false">
+                <span class="d-cad-toggle-txt">👁️ العرض والتحليل</span>
+                <span class="d-cad-chevron">▼</span>
+              </button>
+              <div class="d-cad-btns" id="dModeBtns" hidden>
+                <button type="button" class="chip on" id="dMode2d">2D</button>
+                <button type="button" class="chip" id="dMode3d">3D</button>
+                <button type="button" class="chip" id="dModeWalk">🚶 جولة</button>
+                <button type="button" class="chip" id="dAutoFurn">✨ أثاث مقترح</button>
+                <button type="button" class="chip" id="dSmartReview">🔍 مراجعة ذكية</button>
+                <button type="button" class="chip" id="dBOQ">📋 حصر كميات</button>
+                <button type="button" class="chip" id="dCustomPrices">💰 أسعارك</button>
+                <button type="button" class="chip" id="dDimsToggle">📏 أبعاد</button>
+              </div>
+            </div>
+            <div class="d-cad-menu" id="dTools">
+              <button type="button" class="d-cad-toggle" id="dToolsToggle" aria-expanded="false">
+                <span class="d-cad-toggle-txt">🛠️ أدوات الرسم</span>
+                <span class="d-cad-chevron">▼</span>
+              </button>
+              <div class="d-cad-btns" id="dToolsBtns" hidden>
+                <button type="button" class="chip" id="dTemplates">قوالب شقق</button>
+                <button type="button" class="chip" id="dAddRoom">+ غرفة</button>
+                <button type="button" class="chip" id="dAddDoor">+ باب</button>
+                <button type="button" class="chip" id="dAddWin">+ شباك</button>
+                <button type="button" class="chip" id="dAddBalc">+ بلكونة</button>
+                <button type="button" class="chip" id="dClearPlan">مسح الكل</button>
+                <button type="button" class="chip" id="dUndo" title="تراجع">↩ تراجع</button>
+                <button type="button" class="chip" id="dRedo" title="إعادة">↪ إعادة</button>
+                <button type="button" class="chip on" id="dSnapBtn">محاذاة</button>
+                <button type="button" class="chip" id="dZoomOut">−</button>
+                <button type="button" class="chip" id="dZoomIn">+</button>
+                <button type="button" class="chip" id="dFitView">ملاءمة</button>
+                <button type="button" class="chip" id="dRotateFurn">تدوير 90°</button>
+                <button type="button" class="chip" id="dCopySel">نسخ</button>
+                <button type="button" class="chip" id="dLockSel">قفل</button>
+                <button type="button" class="chip" id="dDayNight">ليل/نهار</button>
+              </div>
+            </div>
+          </div>
+          <div id="dSmartPanel" class="d-panel d-cad-panel" style="display:none"></div>
+          <div id="dBOQPanel" class="d-panel d-cad-panel" style="display:none"></div>
+          <div id="dPricesPanel" class="d-panel d-cad-panel" style="display:none"></div>
+          <p class="d-hint d-cad-hint" id="dHint2d">اسحب الغرفة/الباب/الأثاث للتحريك • الزرّين ← → للتراجع والإعادة</p>
+          <p class="d-hint d-cad-hint" id="dHint3d" hidden>حرّك بإصبعك للدوران 360° • قرّب وبعّد بإصبعين</p>
           <div id="dLiveDim" class="d-live-dim" hidden></div>
-          <svg id="dCanvas" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="dGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#15323f" stroke-width="0.5"/></pattern>
-              <pattern id="dGridM" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1f4a5e" stroke-width="0.7"/></pattern>
-              <pattern id="dHatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#0b1620"/><line x1="0" y1="0" x2="0" y2="3" stroke="#6f8796" stroke-width="0.8"/></pattern>
-            </defs>
-            <rect x="-1500" y="-1500" width="5000" height="5000" fill="#0b1620"/>
-            <rect x="-1500" y="-1500" width="5000" height="5000" fill="url(#dGrid)"/>
-            <rect x="-1500" y="-1500" width="5000" height="5000" fill="url(#dGridM)"/>
-            <g id="dRooms"></g>
-            <g id="dOpenings"></g>
-            <g id="dLabels"></g>
-            <g id="dFurniture2d"></g>
-          </svg>
-          <div id="d3d" hidden style="width:100%;height:320px;border-radius:16px;overflow:hidden;background:#1a1a2e;"></div>
+          <div class="d-cad-viewport">
+            <svg id="dCanvas" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="dGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#15323f" stroke-width="0.5"/></pattern>
+                <pattern id="dGridM" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1f4a5e" stroke-width="0.7"/></pattern>
+                <pattern id="dHatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#0b1620"/><line x1="0" y1="0" x2="0" y2="3" stroke="#6f8796" stroke-width="0.8"/></pattern>
+              </defs>
+              <rect x="-1500" y="-1500" width="5000" height="5000" fill="#0b1620"/>
+              <rect x="-1500" y="-1500" width="5000" height="5000" fill="url(#dGrid)"/>
+              <rect x="-1500" y="-1500" width="5000" height="5000" fill="url(#dGridM)"/>
+              <g id="dRooms"></g>
+              <g id="dOpenings"></g>
+              <g id="dLabels"></g>
+              <g id="dFurniture2d"></g>
+            </svg>
+            <div id="d3d" hidden style="width:100%;height:min(58vh,480px);min-height:380px;border-radius:0 0 12px 12px;overflow:hidden;background:#1a1a2e;"></div>
+          </div>
         </div>
       </div>
 
       <div id="dStep1" class="d-panel">
         <p class="label">المقاسات والمخطط</p>
-        <div class="d-toolbar">
-          <button type="button" class="chip" id="dTemplates">قوالب شقق</button>
-          <button type="button" class="chip" id="dAddRoom">+ غرفة</button>
-          <button type="button" class="chip" id="dAddDoor">+ باب</button>
-          <button type="button" class="chip" id="dAddWin">+ شباك</button>
-          <button type="button" class="chip" id="dAddBalc">+ بلكونة</button>
-          <button type="button" class="chip" id="dClearPlan">مسح الكل</button>
+        <div class="d-toolbar" id="dStep1Toolbar" style="display:none">
+          <!-- buttons moved to main AutoCAD toolbar (dTools) -->
         </div>
         <div class="d-row" style="margin:8px 0;padding:0 4px">
           <label style="font-size:13px;display:flex;align-items:center;gap:6px">ارتفاع السقف (م)
@@ -1945,6 +2088,18 @@ function switchMode(m){
   if($("dHint2d")) $("dHint2d").hidden=m!=="2d";
   if($("dHint3d")) $("dHint3d").hidden=m!=="3d";
   if(m==="3d") loadThreeJS(function(){init3D();}); else {if(d3.animId) cancelAnimationFrame(d3.animId); renderDCanvas();}
+}
+
+
+function focusCad(){
+  try{
+    var shell=document.getElementById("dCadShell")||document.getElementById("dCanvasWrap");
+    if(shell){
+      shell.scrollIntoView({behavior:"smooth",block:"start"});
+      shell.classList.add("d-cad-focus");
+      setTimeout(function(){shell.classList.remove("d-cad-focus")},900);
+    }
+  }catch(e){}
 }
 
 function openDesigner(){
@@ -4222,7 +4377,7 @@ try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigato
 render();
 })();
 </script>
-<style>@media(min-width:900px){.app,.save{max-width:1100px}.nav .in{max-width:600px}#dCanvas{max-height:70vh}}
+<style>@media(min-width:900px){.app,.save{max-width:1100px}.nav .in{max-width:600px}#dCanvas{max-height:78vh;min-height:480px}}
 #hpBar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}</style>
 <script>(function(){
 var K="homyProjects",cur=null,d=document.getElementById("designer");if(!d)return;
@@ -4311,7 +4466,7 @@ function drawRoom(){var P=[],S=20,N=20;DSTATE.walls=DSTATE.walls||[];
  v.onclick=function(e){var m=v.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);P.push([Math.round(p.x/S*4)/4,Math.round(p.y/S*4)/4]);paint()};
  x.onclick=function(e){var a=e.target.dataset.a;if(a==="u")P.pop();if(a==="e"){if(P.length)toast("اقفل الغرفة الحالية الأول");else if(DSTATE.walls.length)P=DSTATE.walls.pop()}if(a==="d")DSTATE.walls.pop();if(a==="c"){if(P.length<3){toast("محتاج ٣ أركان على الأقل");return}var rr=polyToRooms(P);if(rr){toast("اتحولت لغرفة عادية تتسحب");updateDList();updateAreaBar()}else DSTATE.walls.push(P);P=[]}if(a==="x"){if(P.length>2)DSTATE.walls.push(P);x.remove();redraw();return}if(a){paint();redraw()}};paint()}
 function measureRooms(){var avg=9.8,rooms=[],P=[],pos=[0,0],head=0,last=0,armed=true,sess=null,got=false,stride=.65;try{stride=+localStorage.getItem("homyStride")||.65}catch(e){}
- var x=sheet("<b>📏 ارفع مقاساتك</b><p><b>الأسهل والأدق:</b> قيس الحيطة، اكتب طولها، ودوس على سهم اتجاهها. كرر لحد ما ترجع لأول ركن.</p><div style='text-align:center'><input data-len type='number' step='.05' placeholder='طول الحيطة (م)' style='width:170px'><br><span dir='ltr'><button data-a='L'>⬅️</button><button data-a='U'>⬆️</button><button data-a='D'>⬇️</button><button data-a='R'>➡️</button></span></div><div data-sides></div><p data-i></p><canvas width='320' height='220' style='width:100%;background:#0b1620;border-radius:12px'></canvas><p><b>أو بالمشي (تقريبي):</b> دوس ابدأ في أول ركن، امشي للركن اللي بعده ودوس تم.</p><label>طول خطوتك (م) <input data-s type='number' step='.05' value='"+stride+"' style='width:80px'></label><br><button data-a='go' style='background:#B8893B;color:#fff'>🚶 ابدأ المشي</button><button data-a='p' style='background:#2e7d32;color:#fff;font-size:20px'>✅ تم</button><button data-a='u'>تراجع</button><button data-a='n'>➡️ الغرفة التالية</button><button data-a='e'>🏁 خلصت</button><button data-a='x'>إلغاء</button>"),c=x.querySelector("canvas").getContext("2d"),info=x.querySelector("[data-i]"),mode="";
+ var x=sheet("<b>📏 ارفع مقاساتك</b><p><b>الأسهل والأدق:</b> قيس الحيطة، اكتب طولها، ودوس على سهم اتجاهها. كرر لحد ما ترجع لأول ركن.</p><div style='text-align:center'><input data-len type='number' step='.05' placeholder='طول الحيطة (م)' style='width:170px'><br><span dir='ltr'><button data-a='L'>⬅️</button><button data-a='U'>⬆️</button><button data-a='D'>⬇️</button><button data-a='R'>➡️</button></span></div><div data-sides></div><p data-i></p><canvas width='320' height='220' style='width:100%;background:#0b1620;border-radius:12px'></canvas><p><b>أو بالمشي (تقريبي):</b> دوس ابدأ في أول ركن، امشي للركن اللي بعده ودوس تم.</p><label>طول خطوتك (م) <input data-s type='number' step='.05' value='"+stride+"' style='width:80px'></label><br><button data-a='go' style='background:#B8893B;color:#fff'>🚶 ابدأ المشي</button><button data-a='p' style='background:#2e7d32;color:#fff;font-size:20px'>✅ تم</button><button data-a='flip' style='background:#5a6a7a;color:#fff'>🔄 اعكس الاتجاه</button><button data-a='mir' style='background:#5a6a7a;color:#fff'>🪞 عكس يمين/شمال</button><button data-a='u'>تراجع</button><button data-a='n'>➡️ الغرفة التالية</button><button data-a='e'>🏁 خلصت</button><button data-a='x'>إلغاء</button>"),c=x.querySelector("canvas").getContext("2d"),info=x.querySelector("[data-i]"),mode="";
  var O=null,n=0;
  function draw(){var all=[pos].concat(P,[].concat.apply([],rooms)),o=O||pos,R=4;all.forEach(function(q){R=Math.max(R,Math.abs(q[0]-o[0]),Math.abs(q[1]-o[1]))});var k=95/R;
   function T(q){return [160+(q[0]-o[0])*k,110+(q[1]-o[1])*k]}c.clearRect(0,0,320,220);c.lineWidth=1;c.strokeStyle="#234";for(var i=-12;i<=12;i++){c.beginPath();c.moveTo(160+i*k,0);c.lineTo(160+i*k,220);c.moveTo(0,110+i*k);c.lineTo(320,110+i*k);c.stroke()}
@@ -4320,9 +4475,23 @@ function measureRooms(){var avg=9.8,rooms=[],P=[],pos=[0,0],head=0,last=0,armed=
   var d=P.length?Math.hypot(pos[0]-P[P.length-1][0],pos[1]-P[P.length-1][1]):0;
   info.textContent="غرفة "+(rooms.length+1)+" • أركان: "+P.length+" • طول الضلع: "+d.toFixed(2)+" م"+(mode==="s"?" • خطوات: "+n+" • الاتجاه: "+(lastH?Math.round(head*180/Math.PI)+"°":"❌")+" • الحركة: "+(hz?"✅":"❌ مش واصلة"):mode==="ar"?" • AR ✅":"")}
  var sm=0,hz=0,lastH=null;
- function ori(e){var r=Math.PI/180,h;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading*r;else if(e.alpha!=null){var b=(e.beta||0)*r,g=(e.gamma||0)*r,A=e.alpha*r;if(Math.abs(e.beta||0)<28)h=(360-e.alpha)*r;else{var rA=-Math.cos(A)*Math.sin(g)-Math.sin(A)*Math.sin(b)*Math.cos(g),rB=-Math.sin(A)*Math.sin(g)+Math.cos(A)*Math.sin(b)*Math.cos(g);h=Math.atan2(rA,rB)}}else return;head=h;lastH=Date.now()}
+ function ori(e){var r=Math.PI/180,h=null;
+  if(e.absolute===true&&e.alpha!=null){h=((360-e.alpha)%360)*r}
+  else if(e.webkitCompassHeading!=null){h=e.webkitCompassHeading*r}
+  else if(e.alpha!=null){var b=(e.beta||0)*r,g=(e.gamma||0)*r,A=e.alpha*r;
+    if(Math.abs(e.beta||0)<35){h=((360-e.alpha)%360)*r}
+    else{var rA=-Math.cos(A)*Math.sin(g)-Math.sin(A)*Math.sin(b)*Math.cos(g),rB=-Math.sin(A)*Math.sin(g)+Math.cos(A)*Math.sin(b)*Math.cos(g);h=Math.atan2(rA,rB)}
+  }else return;
+  if(lastH&&(Date.now()-lastH)<400){var d=h-head;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;head=head+d*0.45}else head=h;
+  lastH=Date.now()}
+ var invDir=true, mirrorX=true;
  function mot(e){var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;hz++;var m=Math.hypot(a.x,a.y,a.z),t=Date.now();avg=avg*.97+m*.03;sm=sm*.6+(m-avg)*.4;
-  if(armed&&sm>.55&&t-last>300){last=t;armed=false;n++;pos=[pos[0]+Math.sin(head)*stride,pos[1]-Math.cos(head)*stride];draw()}else if(sm<0)armed=true}
+  if(armed&&sm>.55&&t-last>320){last=t;armed=false;n++;
+    var ang=head;
+    if(invDir) ang+=Math.PI;
+    var sx=Math.sin(ang)*stride, sy=-Math.cos(ang)*stride;
+    if(mirrorX) sx=-sx;
+    pos=[pos[0]+sx,pos[1]+sy];draw()}else if(sm<.12)armed=true}
  function stop(){removeEventListener("devicemotion",mot);removeEventListener("deviceorientation",ori);removeEventListener("deviceorientationabsolute",ori);if(sess){var q=sess;sess=null;q.end()}}
  function steps(){mode="s";var D=window.DeviceMotionEvent,O=window.DeviceOrientationEvent;Promise.all([D,O].map(function(E){return E&&E.requestPermission?E.requestPermission():"granted"})).then(function(r){if(r.indexOf("denied")>-1){toast("لازم تسمح بحساسات الحركة");return}addEventListener("devicemotion",mot);addEventListener("deviceorientation",ori);addEventListener("deviceorientationabsolute",ori);toast("امشي عادي والموبيل قدامك");setInterval(function(){if(x.isConnected)draw()},700)});draw()}
  function start(){if(mode)return;if(!navigator.xr)return steps();var root=x;navigator.xr.requestSession("immersive-ar",{requiredFeatures:["local-floor","dom-overlay"],domOverlay:{root:root}}).then(async function(s){sess=s;mode="ar";var gl=document.createElement("canvas").getContext("webgl",{xrCompatible:true});await gl.makeXRCompatible();s.updateRenderState({baseLayer:new XRWebGLLayer(s,gl)});var ref=await s.requestReferenceSpace("local-floor");
@@ -4335,11 +4504,103 @@ function measureRooms(){var avg=9.8,rooms=[],P=[],pos=[0,0],head=0,last=0,armed=
    var rs=polyToRooms(q);if(rs)rs.forEach(function(r){ids.push(r.id)});else(DSTATE.walls=DSTATE.walls||[]).push(q)});
   ids.forEach(snapRoom);redraw();updateDList();updateAreaBar();toast("اترسم "+R.length+" غرفة")}
  x.querySelector("[data-s]").onchange=function(e){var v=+e.target.value;if(v>.3&&v<1.2){stride=v;try{localStorage.setItem("homyStride",v)}catch(z){}}};
- x.onclick=function(e){var a=e.target.dataset.a;if(!a)return;if("LURD".indexOf(a)>-1){var len=+x.querySelector("[data-len]").value;if(!(len>0&&len<30)){toast("اكتب طول الحيطة الأول");return}if(!P.length){P.push(pos.slice());O=O||pos.slice()}var v={L:[-1,0],U:[0,-1],D:[0,1],R:[1,0]}[a];pos=[pos[0]+v[0]*len,pos[1]+v[1]*len];if(P.length>2&&Math.hypot(pos[0]-P[0][0],pos[1]-P[0][1])<.3){pos=P[0].slice();close();toast("الغرفة اتقفلت ✅")}else P.push(pos.slice());x.querySelector("[data-len]").value="";draw();return}if(a==="go"){O=O||pos.slice();if(!P.length&&mode)P.push(pos.slice());start();if(!P.length)P.push(pos.slice())}if(a==="p"){if(!mode){toast("دوس ابدأ الأول");return}P.push(pos.slice());if(navigator.vibrate)navigator.vibrate(60)}if(a==="u"){P.pop();if(P.length)pos=P[P.length-1].slice()}if(a==="n")close();if(a==="e"){close();stop();x.remove();build();return}if(a==="x"){stop();x.remove();return}draw()};draw()}
+ x.onclick=function(e){var a=e.target.dataset.a;if(!a)return;if("LURD".indexOf(a)>-1){var len=+x.querySelector("[data-len]").value;if(!(len>0&&len<30)){toast("اكتب طول الحيطة الأول");return}if(!P.length){P.push(pos.slice());O=O||pos.slice()}var v={L:[-1,0],U:[0,-1],D:[0,1],R:[1,0]}[a];pos=[pos[0]+v[0]*len,pos[1]+v[1]*len];if(P.length>2&&Math.hypot(pos[0]-P[0][0],pos[1]-P[0][1])<.3){pos=P[0].slice();close();toast("الغرفة اتقفلت ✅")}else P.push(pos.slice());x.querySelector("[data-len]").value="";draw();return}if(a==="go"){O=O||pos.slice();if(!P.length&&mode)P.push(pos.slice());start();if(!P.length)P.push(pos.slice())}if(a==="p"){if(!mode){toast("دوس ابدأ الأول");return}P.push(pos.slice());if(navigator.vibrate)navigator.vibrate(60)}if(a==="flip"){invDir=!invDir;toast(invDir?"تم عكس الاتجاه 180°":"الاتجاه الأصلي")}if(a==="mir"){mirrorX=!mirrorX;toast(mirrorX?"عكس يمين/شمال مفعّل":"يمين/شمال عادي")}if(a==="u"){P.pop();if(P.length)pos=P[P.length-1].slice()}if(a==="n")close();if(a==="e"){close();stop();x.remove();build();return}if(a==="x"){stop();x.remove();return}draw()};draw()}
 (function(){var st=document.getElementById("dStep1"),lb=[].find.call(st.querySelectorAll(".label"),function(e){return e.textContent.indexOf("المقاسات والمخطط")>-1}),row=document.createElement("div");row.className="d-row";
- [["✏️ غرفة خاصة",drawRoom]].forEach(function(a){var x=document.createElement("button");x.type="button";x.className="chip";x.textContent=a[0];x.onclick=a[1];row.appendChild(x)});var tb=st.querySelector(".d-toolbar");[].slice.call(row.children).forEach(function(b){tb.appendChild(b)});
+ [["✏️ غرفة خاصة",drawRoom]].forEach(function(a){var x=document.createElement("button");x.type="button";x.className="chip";x.textContent=a[0];x.onclick=a[1];row.appendChild(x)});
+ var target=document.getElementById("dToolsBtns")||document.getElementById("dTools")||st.querySelector(".d-toolbar");
+ if(target){[].slice.call(row.children).forEach(function(b){target.appendChild(b)})}
  var cv=document.getElementById("dCanvas"),box=cv.closest(".d-canvas-wrap")||cv.parentElement,mb=document.createElement("button");mb.type="button";mb.id="hMeasure";mb.innerHTML="<span style='font-size:26px'>📏</span><span><b>ارفع مقاساتك</b><br><small>امشي في الشقة ودوس «تم» عند كل ركن وهو يرسمها</small></span>";mb.onclick=measureRooms;box.after(mb);
- var d=document.getElementById("designer");new MutationObserver(function(){if(!d.hidden)DSTATE.walls=[];var h=document.getElementById("hSheet");if(h)h.remove()}).observe(d,{attributes:true,attributeFilter:["hidden"]})})();
+ 
+
+(function(){
+  function setupCadToggle(btnId, panelId){
+    var btn=document.getElementById(btnId);
+    var panel=document.getElementById(panelId);
+    if(!btn||!panel) return;
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var open = btn.getAttribute("aria-expanded")==="true";
+      // close the other menu so only one is open
+      ["dModeToggle","dToolsToggle"].forEach(function(id){
+        if(id===btnId) return;
+        var o=document.getElementById(id);
+        var p=document.getElementById(id==="dModeToggle"?"dModeBtns":"dToolsBtns");
+        if(o){ o.setAttribute("aria-expanded","false"); }
+        if(p){ p.hidden=true; }
+      });
+      if(open){
+        btn.setAttribute("aria-expanded","false");
+        panel.hidden=true;
+      } else {
+        btn.setAttribute("aria-expanded","true");
+        panel.hidden=false;
+        if(typeof focusCad==="function") focusCad();
+      }
+    });
+  }
+  setupCadToggle("dModeToggle","dModeBtns");
+
+(function(){
+  var btn=document.getElementById("dCadFullscreen");
+  var screen=document.getElementById("dCanvasWrap");
+  if(!btn||!screen) return;
+  function isFs(){
+    return document.fullscreenElement===screen || screen.classList.contains("d-cad-fs-fallback");
+  }
+  function updateLabel(){
+    btn.textContent = isFs() ? "✕ إنهاء ملء الشاشة" : "⛶ ملء الشاشة";
+  }
+  function enter(){
+    var req = screen.requestFullscreen || screen.webkitRequestFullscreen || screen.msRequestFullscreen;
+    if(req){
+      Promise.resolve(req.call(screen)).then(updateLabel).catch(function(){
+        screen.classList.add("d-cad-fs-fallback");
+        document.documentElement.style.overflow="hidden";
+        updateLabel();
+      });
+    } else {
+      screen.classList.add("d-cad-fs-fallback");
+      document.documentElement.style.overflow="hidden";
+      updateLabel();
+    }
+    setTimeout(function(){ if(typeof focusCad==="function") focusCad(); if(typeof fitView==="function") try{fitView()}catch(e){} }, 200);
+  }
+  function exit(){
+    if(document.fullscreenElement){
+      var ex=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+      if(ex) ex.call(document);
+    }
+    screen.classList.remove("d-cad-fs-fallback");
+    document.documentElement.style.overflow="";
+    updateLabel();
+  }
+  btn.addEventListener("click", function(){ isFs()?exit():enter(); });
+  document.addEventListener("fullscreenchange", updateLabel);
+  document.addEventListener("webkitfullscreenchange", updateLabel);
+})();
+
+  setupCadToggle("dToolsToggle","dToolsBtns");
+})();
+
+(function(){
+  function bindFocus(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener("click",function(){ if(typeof focusCad==="function") focusCad(); },true);
+  }
+  ["dTemplates","dAddRoom","dAddDoor","dAddWin","dAddBalc","dClearPlan",
+   "dMode2d","dMode3d","dModeWalk","dAutoFurn","dSmartReview","dBOQ","dCustomPrices",
+   "dZoomIn","dZoomOut","dFitView","dUndo","dRedo"].forEach(bindFocus);
+  // when entering designer, focus CAD
+  var _od=window.openDesigner;
+  if(typeof openDesigner==="function"){
+    var orig=openDesigner;
+    openDesigner=function(){ var r=orig.apply(this,arguments); setTimeout(focusCad,80); return r; };
+  }
+})();
+
+var d=document.getElementById("designer");new MutationObserver(function(){if(!d.hidden)DSTATE.walls=[];var h=document.getElementById("hSheet");if(h)h.remove()}).observe(d,{attributes:true,attributeFilter:["hidden"]})})();
 </script>
 <style>
 .hcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 0 12px;box-shadow:0 2px 12px rgba(60,40,10,.07)}
@@ -4357,7 +4618,7 @@ function measureRooms(){var avg=9.8,rooms=[],P=[],pos=[0,0],head=0,last=0,armed=
 #hMeasure{margin:0 0 12px}
 </style>
 <script>(function(){function T(e,t){if(!e)return;e.classList.add("hcard");e.dataset.t=t}
- T(document.getElementById("dModeBar"),"👁️ العرض والتحليل");T(document.getElementById("dTools"),"🛠️ أدوات الرسم");
+ /* CAD bars have integrated labels - skip hcard */
  var st=document.getElementById("dStep1"),tb=st.querySelector(".d-toolbar");T(tb,"➕ إضافة للمخطط");
  var ce=document.getElementById("dCeiling"),ar=document.getElementById("dAreaBar");
  if(ce&&ar){var c=ce.closest(".d-row"),w=document.createElement("div");w.className="hcard hstats";w.dataset.t="🏠 بيانات الشقة";ar.parentNode.insertBefore(w,c);w.appendChild(c.firstElementChild);w.appendChild(ar);c.remove()}
